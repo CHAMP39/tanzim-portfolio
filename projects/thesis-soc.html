@@ -40,7 +40,7 @@
   <ol>
     <li>I built candidate predictors in Google Earth Engine from Sentinel-2, Sentinel-1 radar, SRTM terrain and ERA5-Land climate data, on a common 10&nbsp;m grid.</li>
     <li>Correlation tests and variance inflation factors cut them to nine.</li>
-    <li>I trained five models in scikit-learn and scored each one on R², RMSE and MAE, with five-fold cross-validation.</li>
+    <li>I trained five models in scikit-learn with five-fold cross-validation, then scored each one on held-out test samples using R², RMSE and MAE.</li>
     <li>I used SHAP values to see what drove the predictions, then shifted each input by 10% to test how stable each model was.</li>
     <li>I applied the best model to the whole district and tested the result for spatial clustering.</li>
   </ol></div>
@@ -55,8 +55,8 @@
       <div><dt>Support vector</dt><dd><i style="width:89.6%"></i></dd><b>0.73</b></div>
       <div><dt>Neural network</dt><dd><i style="width:72.7%"></i></dd><b>0.59</b></div>
       <div><dt>Nearest neighbour</dt><dd><i style="width:70.2%"></i></dd><b>0.57</b></div>
-    </dl><p class="sub" style="margin-top:14px">R², the share of variation in soil carbon each model explains. Random Forest also had the lowest error: RMSE 1.62 and MAE 1.34 percentage points.</p></div>
-    <figure><a href="../images/projects/thesis/scatter-rf.jpg"><img src="../assets/img/thesis-scatter-rf.webp" width="600" height="600" alt="Observed against predicted soil carbon for Random Forest, close to the one-to-one line" loading="lazy" style="max-width:440px;width:100%"></a><figcaption>Observed and predicted values. The model tends to underestimate the highest ones.</figcaption></figure>
+    </dl><p class="sub" style="margin-top:14px">R² on held-out test samples: the share of variation in soil carbon each model explains. Random Forest also had the lowest error: RMSE 1.62 and MAE 1.34 percentage points.</p></div>
+    <figure><a href="../images/projects/thesis/scatter-rf.jpg"><img src="../assets/img/thesis-scatter-rf.webp" width="600" height="600" alt="Observed against predicted soil carbon for Random Forest, close to the one-to-one line" loading="lazy" style="max-width:440px;width:100%"></a><figcaption>Observed and predicted values for the held-out test samples. The model tends to underestimate the highest ones.</figcaption></figure>
   </div>
 </div></section>
 
