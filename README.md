@@ -1,80 +1,30 @@
-# Tanzim Al Noor — Portfolio Website
+# Tanzim Al Noor, portfolio
 
-A clean, static portfolio site (HTML/CSS/JS only — no build tools, no frameworks).
-You can edit it with any text editor and host it for free on GitHub Pages.
+The source of https://champ39.github.io/tanzim-portfolio/. It is plain HTML and CSS. There is no build step and no JavaScript.
 
 ## Files
 
 ```
-index.html      → all content lives here (sections in order: hero, about, skills,
-                   experience, projects, research, education, achievements, contact)
-styles.css      → all design/colors/spacing. Look at the :root block at the top —
-                   change a hex value there to retheme the whole site.
-script.js       → small helper script (mobile menu, active-link highlight,
-                   back-to-top button). You won't need to touch this.
-images/profile.png   → your photo
-Tanzim_Al_Noor_CV.pdf → your CV (linked from the "Download CV" buttons)
+index.html               the home page
+projects/                eleven case studies, one HTML file each
+assets/tokens.css        colours, fonts, type sizes and spacing
+assets/base.css          basic element styles
+assets/site.css          page layout and components
+assets/fonts/            the three typefaces, with their licences
+assets/img/              smaller copies of the images, used on the pages
+images/                  full-size originals, opened when you select a figure
+Tanzim_Al_Noor_CV.pdf    the CV linked in the menu
 ```
 
-## How to edit content
+## Common edits
 
-Open `index.html` in any text editor. Each section is wrapped in a clearly
-commented block like:
+- **Text:** open the page in a text editor and change the words between the tags.
+- **CV:** replace `Tanzim_Al_Noor_CV.pdf` and keep the file name.
+- **Colours and fonts:** edit `assets/tokens.css`. Every page follows it.
+- **New case study:** copy a file in `projects/`, change its text and images, then add a row under Research in `index.html` and a line in `sitemap.xml`.
+- **Map buttons:** each button in a table controls the map in the same position, so keep the buttons and maps in the same order.
+- **New images:** put the original in `images/projects/` and a WebP copy about 1,000 pixels wide in `assets/img/`.
 
-```html
-<!-- ============ EXPERIENCE ============ -->
-<section id="experience"> ... </section>
-```
+## Preview and publish
 
-- **Add a new job/experience:** copy one `.timeline-item` block under
-  `#experience` and edit the text.
-- **Add a new project:** copy one `.project-card` block under `#projects`,
-  or add a new entry inside the relevant `<details class="cat-block">` in
-  the project archive.
-- **Add a publication:** copy one `.pub` block under `#research`.
-- **Update your CV:** just replace `Tanzim_Al_Noor_CV.pdf` with your new file
-  (keep the same filename, or update the `href` in the two "Download CV" buttons).
-- **Update your photo:** replace `images/profile.png` (keep the same filename).
-
-## How to change colors/fonts
-
-Open `styles.css` and edit the `:root { ... }` block at the very top:
-
-```css
---navy: #0b2545;       /* headings, dark backgrounds */
---teal: #0f8b8d;       /* primary accent color */
---teal-light: #4fd1c5; /* secondary accent */
---paper: #f7faf9;      /* page background */
-```
-
-Changing these few lines re-colors the entire site automatically.
-
-## How to host it for free (GitHub Pages)
-
-1. Create a new GitHub repository, e.g. `tanzim-portfolio`.
-2. Upload all the files in this folder (keeping the same folder structure)
-   to the repository — either by drag-and-drop on github.com, or:
-   ```bash
-   git init
-   git add .
-   git commit -m "Launch portfolio"
-   git branch -M main
-   git remote add origin https://github.com/<your-username>/<repo-name>.git
-   git push -u origin main
-   ```
-3. On GitHub: go to **Settings → Pages**, set **Source** to the `main` branch
-   (root folder), and save.
-4. Your site will be live in a minute or two at:
-   `https://<your-username>.github.io/<repo-name>/`
-   (or `https://<your-username>.github.io/` if the repo is named
-   `<your-username>.github.io`).
-
-## Notes
-
-- No build step, no npm install, no database — open `index.html` directly in
-  a browser to preview changes instantly before pushing.
-- The "Download CV" buttons just link to the PDF file — there's no contact
-  form backend, so the Contact section uses direct `mailto:` / `tel:` links,
-  which is the most reliable option for a static GitHub Pages site.
-- Fully responsive (mobile menu included) and respects reduced-motion
-  accessibility settings.
+Open `index.html` in a browser to preview a change. GitHub Pages publishes the `main` branch a minute or two after each push.
