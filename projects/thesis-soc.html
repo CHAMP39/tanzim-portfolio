@@ -2,114 +2,110 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mapping soil organic carbon from space | Tanzim Al Noor</title>
-<meta name="description" content="Bachelor’s thesis by Tanzim Al Noor: predicting topsoil organic carbon across Khulna District, Bangladesh, at 10 m resolution with Sentinel data and five machine learning models.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapping soil organic carbon from space, Tanzim Al Noor</title>
+<meta name="description" content="Bachelor’s thesis: predicting topsoil organic carbon across Khulna District, Bangladesh, at 10 m resolution with Sentinel data and five machine learning models.">
 <meta name="author" content="Tanzim Al Noor">
-<meta name="theme-color" content="#b5dcea">
+<meta name="theme-color" content="#c6cdd4">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="canonical" href="https://champ39.github.io/tanzim-portfolio/projects/thesis-soc.html">
-<meta property="og:type" content="article">
-<meta property="og:title" content="Mapping soil organic carbon from space">
-<meta property="og:description" content="Predicting topsoil organic carbon across Khulna District, Bangladesh, at 10 m resolution.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Mapping soil organic carbon from space, Tanzim Al Noor">
+<meta property="og:description" content="Bachelor’s thesis: predicting topsoil organic carbon across Khulna District, Bangladesh, at 10 m resolution with Sentinel data and five machine learning models.">
 <meta property="og:image" content="https://champ39.github.io/tanzim-portfolio/images/projects/thesis/study-area-map.jpg">
-<link rel="preload" href="../assets/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../assets/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 </head>
-<body class="case">
+<body id="top">
 <a class="skip" href="#main">Skip to content</a>
-<div class="case-top">
-<header class="top"><div class="wrap">
-  <b><a href="../index.html">Tanzim Al Noor</a></b>
-  <nav aria-label="Main"><a href="../index.html#research">Research</a><a href="../index.html#publications">Publications</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a><a href="../Tanzim_Al_Noor_CV.pdf">CV</a></nav>
+<header class="nav"><div class="container">
+  <a class="mark" href="../index.html">Tanzim Al Noor</a>
+  <nav aria-label="Main"><a href="../index.html#research">Research</a><a href="../index.html#publications">Papers</a><a href="../index.html#experience">Experience</a><a href="../index.html#contact">Contact</a><a href="../Tanzim_Al_Noor_CV.pdf">CV</a></nav>
 </div></header>
-<div class="wrap body">
-  <div><a class="back" href="../index.html#research">All research</a>
-  <h1>Mapping soil organic carbon from space</h1>
-  <p class="lead">Can free satellite data, a terrain model and 201 existing soil samples produce a useful 10&nbsp;m carbon map for a coastal district in Bangladesh?</p></div>
-  <dl class="facts"><dt>My role</dt><dd>Sole author, Bachelor’s thesis</dd><dt>Supervisor</dt><dd>Arpita Bakshi, Dept. of URP, KUET</dd><dt>Area</dt><dd>Khulna District, 4,394 km²</dd><dt>Samples</dt><dd>201 topsoil samples (0–20 cm), SRDI</dd><dt>Status</dt><dd>Approved, September 2025</dd></dl>
-</div>
-</div>
 <main id="main">
+<section class="container case-head">
+  <div><h1>Mapping soil organic carbon from space</h1><p class="lead">Can free satellite data and 201 existing soil samples make a useful 10&nbsp;m carbon map of a coastal district?</p></div>
+  <dl><dt>My role</dt><dd>Sole author, Bachelor’s thesis</dd><dt>Supervisor</dt><dd>Arpita Bakshi, Dept. of URP, KUET</dd><dt>Area</dt><dd>Khulna District, <span class="num">4,394</span> km²</dd><dt>Samples</dt><dd><span class="num">201</span> from SRDI, top 20 cm of soil</dd><dt>Status</dt><dd>Approved, September 2025</dd></dl>
+</section>
 
-<section><div class="wrap split">
-  <div><h2>The question</h2>
-  <p>Soil holds more carbon than the atmosphere and vegetation combined, and losing it feeds climate change. Detailed maps of where that carbon sits are scarce in Bangladesh. Field sampling is expensive and still misses the fine variation across floodplains, polders and mangrove.</p>
-  <p>Khulna is a hard test. It mixes tidal wetland, paddy and forest, most of it less than 10 m above sea level.</p>
-  <h2 style="margin-top:44px">The method</h2>
-  <ol>
-    <li>I built candidate predictors in Google Earth Engine from Sentinel-2, Sentinel-1 radar, SRTM terrain and ERA5-Land climate data, on a common 10&nbsp;m grid.</li>
+<!-- MODEL SWITCHER: works without JavaScript. Each radio button shows the figure with the matching class. -->
+<section class="container">
+  <fieldset class="sheet models"><legend class="visually-hidden">Choose a model to see its map</legend>
+    <div><h2>Five models, five different maps</h2><p class="say">Choose a model to see what it predicts. Random Forest scored best on the held-out test samples, and the two weakest models put the carbon in different places.</p>
+      <div class="cols say" aria-hidden="true"><span>Model</span><span>R²</span><span>RMSE</span><span>MAE</span></div>
+      <input type="radio" name="model" id="m-rf" checked><label for="m-rf"><b>Random Forest</b><span class="num">0.81</span><span class="num">1.62</span><span class="num">1.34</span></label>
+      <input type="radio" name="model" id="m-gb"><label for="m-gb"><b>Gradient boosting</b><span class="num">0.79</span><span class="num">1.66</span><span class="num">1.35</span></label>
+      <input type="radio" name="model" id="m-svm"><label for="m-svm"><b>Support vector</b><span class="num">0.73</span><span class="num">1.70</span><span class="num">1.41</span></label>
+      <input type="radio" name="model" id="m-mlp"><label for="m-mlp"><b>Neural network</b><span class="num">0.59</span><span class="num">2.08</span><span class="num">1.69</span></label>
+      <input type="radio" name="model" id="m-knn"><label for="m-knn"><b>Nearest neighbour</b><span class="num">0.57</span><span class="num">2.13</span><span class="num">1.66</span></label>
+      <p class="note say">RMSE and MAE are in percentage points of soil carbon. Each map uses its own colour range.</p></div>
+    <div class="maps">
+      <figure class="f-rf"><img class="cut" src="../assets/img/soc-rf.webp" width="820" height="1876" alt="Soil carbon in Khulna District predicted by Random Forest"><span class="ramp" aria-hidden="true"></span><span class="ends"><span class="num">0.61%</span><span class="num">15.19%</span></span></figure>
+      <figure class="f-gb"><img class="cut" src="../assets/img/soc-gb.webp" width="600" height="1373" alt="Soil carbon in Khulna District predicted by Gradient boosting" loading=lazy><span class="ramp" aria-hidden="true"></span><span class="ends"><span class="num">0.60%</span><span class="num">14.57%</span></span></figure>
+      <figure class="f-svm"><img class="cut" src="../assets/img/soc-svm.webp" width="600" height="1373" alt="Soil carbon in Khulna District predicted by Support vector" loading=lazy><span class="ramp" aria-hidden="true"></span><span class="ends"><span class="num">1.38%</span><span class="num">14.72%</span></span></figure>
+      <figure class="f-mlp"><img class="cut" src="../assets/img/soc-mlp.webp" width="600" height="1373" alt="Soil carbon in Khulna District predicted by Neural network" loading=lazy><span class="ramp" aria-hidden="true"></span><span class="ends"><span class="num">0.00%</span><span class="num">15.99%</span></span></figure>
+      <figure class="f-knn"><img class="cut" src="../assets/img/soc-knn.webp" width="600" height="1373" alt="Soil carbon in Khulna District predicted by Nearest neighbour" loading=lazy><span class="ramp" aria-hidden="true"></span><span class="ends"><span class="num">0.00%</span><span class="num">15.33%</span></span></figure>
+      </div>
+  </fieldset>
+</section>
+
+<section class="section"><div class="container halves">
+  <div><h2>Where the samples are</h2>
+    <p>Soil holds more carbon than the atmosphere and vegetation combined. Detailed maps of it are scarce in Bangladesh, and field sampling is expensive.</p>
+    <p>Khulna is a hard test. It mixes tidal wetland, paddy and forest, most of it less than 10 m above sea level.</p></div>
+  <figure class="sheet"><a href="../images/projects/thesis/study-area-map.jpg"><img src="../assets/img/thesis-study-area.webp" width="1500" height="1061" alt="Khulna District with soil sample points across the north and centre, and its place in Bangladesh"></a><figcaption>There are no samples in the southern forest. Select any figure to open it full size.</figcaption></figure>
+</div></section>
+
+<section class="section--s"><div class="container halves">
+  <h2>How I built the map</h2>
+  <ol class="steps">
+    <li>I prepared predictors in Google Earth Engine from Sentinel-2, Sentinel-1 radar, SRTM terrain and ERA5-Land climate data, on one 10&nbsp;m grid.</li>
     <li>Correlation tests and variance inflation factors cut them to nine.</li>
-    <li>I trained five models in scikit-learn with five-fold cross-validation, then scored each one on held-out test samples using R², RMSE and MAE.</li>
-    <li>I used SHAP values to see what drove the predictions, then shifted each input by 10% to test how stable each model was.</li>
+    <li>I trained five models in scikit-learn with five-fold cross-validation, then scored each on held-out test samples.</li>
+    <li>I used SHAP values to see what drove the predictions, and lowered each input by 10% to test stability.</li>
     <li>I applied the best model to the whole district and tested the result for spatial clustering.</li>
-  </ol></div>
-  <figure><a href="../images/projects/thesis/study-area-map.jpg"><img src="../assets/img/thesis-study-area.webp" width="1500" height="1061" alt="Khulna District with soil sample points across the north and centre, and its location in Bangladesh"></a><figcaption>Sample locations. There are none in the southern forest. Select a figure to open it full size.</figcaption></figure>
+  </ol>
 </div></section>
 
-<section><div class="wrap">
-  <div class="split">
-    <div><h2>Random Forest predicted carbon best</h2><p style="margin-bottom:28px">The two tree-based models led. The neural network and nearest-neighbour models did worst.</p><dl class="bars" aria-label="R squared by model">
-      <div class="hi"><dt>Random Forest</dt><dd><i style="width:100%"></i></dd><b>0.81</b></div>
-      <div><dt>Gradient boosting</dt><dd><i style="width:97.1%"></i></dd><b>0.79</b></div>
-      <div><dt>Support vector</dt><dd><i style="width:89.6%"></i></dd><b>0.73</b></div>
-      <div><dt>Neural network</dt><dd><i style="width:72.7%"></i></dd><b>0.59</b></div>
-      <div><dt>Nearest neighbour</dt><dd><i style="width:70.2%"></i></dd><b>0.57</b></div>
-    </dl><p class="sub" style="margin-top:14px">R² on held-out test samples: the share of variation in soil carbon each model explains. Random Forest also had the lowest error: RMSE 1.62 and MAE 1.34 percentage points.</p></div>
-    <figure><a href="../images/projects/thesis/scatter-rf.jpg"><img src="../assets/img/thesis-scatter-rf.webp" width="600" height="600" alt="Observed against predicted soil carbon for Random Forest, close to the one-to-one line" loading="lazy" style="max-width:440px;width:100%"></a><figcaption>Observed and predicted values for the held-out test samples. The model tends to underestimate the highest ones.</figcaption></figure>
-  </div>
+<section class="section"><div class="container thirds">
+  <div><h2>The map gives farmland far less carbon than forest</h2>
+    <p>Predicted carbon is lowest in the farmed centre of the district, around Paikgachha and Dumuria, and rises towards the coast.</p></div>
+  <table class="bars"><thead><tr><th>Land cover</th><th>Mean predicted carbon</th><th class="num">%</th></tr></thead><tbody><tr><td>Trees</td><td><i style="width:100.0%"></i></td><td class="num">8.35</td></tr><tr><td>Rangeland</td><td><i style="width:90.7%"></i></td><td class="num">7.57</td></tr><tr><td>Built area</td><td><i style="width:69.9%"></i></td><td class="num">5.84</td></tr><tr><td>Flooded vegetation</td><td><i style="width:67.5%"></i></td><td class="num">5.64</td></tr><tr class="on"><td>Crops</td><td><i style="width:58.4%"></i></td><td class="num">4.88</td></tr><tr><td>Bare ground</td><td><i style="width:58.1%"></i></td><td class="num">4.85</td></tr></tbody></table>
 </div></section>
 
-<section><div class="wrap split flip">
-  <figure><a href="../images/projects/thesis/soc-map-rf.jpg"><img src="../assets/img/thesis-soc-map.webp" width="1100" height="1424" alt="Predicted soil organic carbon in Khulna District, from 0.6 to 15.2 percent" loading="lazy"></a><figcaption>Predicted soil organic carbon (%), Random Forest, 10&nbsp;m resolution.</figcaption></figure>
-  <div><h2>Farmland holds far less carbon than forest</h2>
-  <p>Predicted carbon is lowest in the farmed centre of the district, around Paikgachha and Dumuria, and rises towards the coast. By land cover, forest averages 8.4% and cropland 4.9%.</p>
-  <dl class="bars" style="margin:26px 0 12px" aria-label="Mean soil carbon by land cover, percent">
-    <div><dt>Trees</dt><dd><i style="width:100%"></i></dd><b>8.35</b></div>
-    <div><dt>Rangeland</dt><dd><i style="width:90.7%"></i></dd><b>7.57</b></div>
-    <div><dt>Built area</dt><dd><i style="width:69.9%"></i></dd><b>5.84</b></div>
-    <div><dt>Flooded veg.</dt><dd><i style="width:67.5%"></i></dd><b>5.64</b></div>
-    <div class="hi"><dt>Crops</dt><dd><i style="width:58.4%"></i></dd><b>4.88</b></div>
-    <div><dt>Bare ground</dt><dd><i style="width:58.1%"></i></dd><b>4.85</b></div>
-  </dl><p class="sub">Mean predicted soil organic carbon, percent.</p>
-  <h2 style="margin-top:48px">Slope and vegetation mattered most</h2>
-  <p>Slope and NDVI together made up about two thirds of the Random Forest’s feature importance. Radar backscatter came third. It adds information on moisture and roughness that cloud often hides from optical sensors.</p>
-  <figure style="margin-top:22px"><a href="../images/projects/thesis/shap-beeswarm.jpg"><img src="../assets/img/thesis-shap-beeswarm.webp" width="1200" height="765" alt="SHAP values for nine predictors, with slope and NDVI spread widest" loading="lazy"></a><figcaption>SHAP values. High slope and high NDVI both push predicted carbon up.</figcaption></figure></div>
+<section class="section--s"><div class="container study">
+  <figure class="sheet"><a href="../images/projects/thesis/shap-beeswarm.jpg"><img src="../assets/img/thesis-shap-beeswarm.webp" width="1200" height="765" alt="SHAP values for nine predictors, with slope and NDVI spread widest" loading="lazy"></a><figcaption>High slope and high NDVI both push predicted carbon up.</figcaption></figure>
+  <div><h2>Slope and vegetation mattered most</h2><p>Together they make up about two thirds of the Random Forest’s feature importance. Radar came third. It adds moisture and roughness that cloud often hides from optical sensors.</p></div>
 </div></section>
 
-<section><div class="wrap split">
-  <div><h2>What this map cannot tell you</h2>
-  <ul>
-    <li>The southern forest has no soil samples, so the highest values on the map are extrapolated. They need field checks before anyone relies on them.</li>
-    <li>It covers the top 20 cm only. Deeper carbon is not modelled.</li>
+<section class="section"><div class="container halves">
+  <div><h2>What this map cannot tell you</h2><ul class="plain">
+    <li>The southern forest has no samples, so the highest values are extrapolated. They need field checks before anyone relies on them.</li>
+    <li>It covers the top 20 cm only.</li>
     <li>With about 4.6 samples per 100 km², fine variation in polders and mangrove margins may be missed.</li>
     <li>Soil texture and mineralogy were not available as predictors.</li>
-    <li>It shows one period, and does not capture seasonal flooding or cyclones.</li>
-    <li>It has no uncertainty map.</li>
-  </ul></div>
-  <div><h2>What I would do next</h2>
-  <ul>
+    <li>It shows one period, without seasonal flooding or cyclones, and has no uncertainty map.</li></ul></div>
+  <div><h2>What I would do next</h2><ul class="plain">
     <li>Sample the southern forest and deeper layers.</li>
     <li>Map prediction intervals with quantile forests or Gaussian processes.</li>
     <li>Test the model in Satkhira and Bagerhat, using spatially separated validation.</li>
-    <li>Use Sentinel time series to follow carbon through the flood season.</li>
-  </ul></div>
+    <li>Follow carbon through the flood season with Sentinel time series.</li></ul></div>
 </div></section>
 
-<section><div class="wrap">
-  <div class="head"><h2>Details</h2></div>
-  <details><summary>The nine predictors</summary><div>
-    <div class="scroll"><table><caption>Correlation (r) with measured soil carbon, and variance inflation factor (VIF). Predictors above a VIF of 10 were removed.</caption>
-    <thead><tr><th>Predictor</th><th>Source</th><th>r</th><th>VIF</th></tr></thead><tbody>
-    <tr><td>NDVI</td><td>Sentinel-2</td><td>0.651</td><td>8.89</td></tr>
-    <tr><td>Slope</td><td>SRTM</td><td>0.621</td><td>4.60</td></tr>
-    <tr><td>VV backscatter</td><td>Sentinel-1</td><td>0.560</td><td>5.23</td></tr>
-    <tr><td>Elevation</td><td>SRTM</td><td>0.546</td><td>8.60</td></tr>
-    <tr><td>Terrain ruggedness</td><td>SRTM</td><td>0.514</td><td>3.40</td></tr>
-    <tr><td>Red edge (B6)</td><td>Sentinel-2</td><td>0.482</td><td>7.50</td></tr>
-    <tr><td>Precipitation</td><td>ERA5-Land</td><td>0.248</td><td>4.90</td></tr>
-    <tr><td>Temperature</td><td>ERA5-Land</td><td>−0.189</td><td>5.00</td></tr>
-    <tr><td>Bare soil index</td><td>Sentinel-2</td><td>−0.237</td><td>4.20</td></tr></tbody></table></div>
+<section class="section--s"><div class="container">
+  <div class="head"><h2>The full tables and figures</h2></div>
+  <details><summary>The nine predictors</summary><div><div class="scroll"><table><caption>Correlation (r) with measured soil carbon, and variance inflation factor (VIF). Predictors above a VIF of 10 were removed.</caption>
+    <thead><tr><th>Predictor</th><th>Source</th><th class="num">r</th><th class="num">VIF</th></tr></thead><tbody>
+    <tr><td>NDVI</td><td>Sentinel-2</td><td class="num">0.651</td><td class="num">8.89</td></tr>
+    <tr><td>Slope</td><td>SRTM</td><td class="num">0.621</td><td class="num">4.60</td></tr>
+    <tr><td>VV backscatter</td><td>Sentinel-1</td><td class="num">0.560</td><td class="num">5.23</td></tr>
+    <tr><td>Elevation</td><td>SRTM</td><td class="num">0.546</td><td class="num">8.60</td></tr>
+    <tr><td>Terrain ruggedness</td><td>SRTM</td><td class="num">0.514</td><td class="num">3.40</td></tr>
+    <tr><td>Red edge (B6)</td><td>Sentinel-2</td><td class="num">0.482</td><td class="num">7.50</td></tr>
+    <tr><td>Precipitation</td><td>ERA5-Land</td><td class="num">0.248</td><td class="num">4.90</td></tr>
+    <tr><td>Temperature</td><td>ERA5-Land</td><td class="num">−0.189</td><td class="num">5.00</td></tr>
+    <tr><td>Bare soil index</td><td>Sentinel-2</td><td class="num">−0.237</td><td class="num">4.20</td></tr></tbody></table></div>
     <div class="minis">
       <figure><a href="../images/projects/thesis/predictor-ndvi.jpg"><img src="../assets/img/thesis-pred-ndvi.webp" width="460" height="595" alt="NDVI map" loading="lazy"></a><figcaption>NDVI</figcaption></figure>
       <figure><a href="../images/projects/thesis/predictor-slope.jpg"><img src="../assets/img/thesis-pred-slope.webp" width="460" height="595" alt="Slope map" loading="lazy"></a><figcaption>Slope</figcaption></figure>
@@ -121,35 +117,35 @@
       <figure><a href="../images/projects/thesis/predictor-temperature.jpg"><img src="../assets/img/thesis-pred-temperature.webp" width="460" height="595" alt="Temperature map" loading="lazy"></a><figcaption>Temperature</figcaption></figure>
       <figure><a href="../images/projects/thesis/predictor-bsi.jpg"><img src="../assets/img/thesis-pred-bsi.webp" width="460" height="595" alt="Bare soil index map" loading="lazy"></a><figcaption>Bare soil index</figcaption></figure>
     </div></div></details>
-  <details><summary>Full model scores</summary><div class="scroll"><table>
-    <thead><tr><th>Model</th><th>R²</th><th>RMSE</th><th>MAE</th></tr></thead><tbody>
-    <tr><td>Random Forest</td><td>0.8129</td><td>1.6227</td><td>1.3355</td></tr>
-    <tr><td>Gradient boosting</td><td>0.7896</td><td>1.6569</td><td>1.3545</td></tr>
-    <tr><td>Support vector machine</td><td>0.7281</td><td>1.6955</td><td>1.4053</td></tr>
-    <tr><td>Multilayer perceptron</td><td>0.5912</td><td>2.0792</td><td>1.6939</td></tr>
-    <tr><td>K-nearest neighbours</td><td>0.5705</td><td>2.1305</td><td>1.6627</td></tr></tbody></table></div></details>
-  <details><summary>Stability test</summary><div><p>Each predictor was lowered by 10% and the change in RMSE recorded. Random Forest moved least. The neural network failed badly when temperature changed, so I would not use it here.</p>
-    <div class="scroll"><table><caption>Change in RMSE when a predictor drops by 10%.</caption>
-    <thead><tr><th>Predictor</th><th>Random Forest</th><th>Gradient boosting</th><th>SVM</th><th>MLP</th><th>KNN</th></tr></thead><tbody>
-    <tr><td>NDVI</td><td>+0.208</td><td>+0.268</td><td>+0.031</td><td>+0.194</td><td>+0.070</td></tr>
-    <tr><td>Slope</td><td>+0.067</td><td>+0.144</td><td>+0.112</td><td>+0.163</td><td>+0.163</td></tr>
-    <tr><td>VV backscatter</td><td>+0.001</td><td>−0.086</td><td>−0.084</td><td>−0.133</td><td>−0.143</td></tr>
-    <tr><td>Elevation</td><td>+0.031</td><td>+0.087</td><td>+0.027</td><td>+0.005</td><td>+0.051</td></tr>
-    <tr><td>Bare soil index</td><td>+0.047</td><td>+0.069</td><td>+0.068</td><td>+0.028</td><td>+0.065</td></tr>
-    <tr><td>Ruggedness</td><td>+0.032</td><td>+0.019</td><td>+0.036</td><td>+0.048</td><td>+0.039</td></tr>
-    <tr><td>Precipitation</td><td>+0.036</td><td>−0.158</td><td>+0.378</td><td>+0.849</td><td>−0.351</td></tr>
-    <tr><td>Temperature</td><td>−0.011</td><td>−0.040</td><td>+1.556</td><td>+41.51</td><td>+0.720</td></tr>
-    <tr><td>Red edge</td><td>+0.015</td><td>+0.068</td><td>+0.013</td><td>−0.182</td><td>+0.089</td></tr></tbody></table></div></div></details>
+  <details><summary>Exact model scores</summary><div><div class="scroll"><table>
+    <thead><tr><th>Model</th><th class="num">R²</th><th class="num">RMSE</th><th class="num">MAE</th></tr></thead><tbody>
+    <tr><td>Random Forest</td><td class="num">0.8129</td><td class="num">1.6227</td><td class="num">1.3355</td></tr>
+    <tr><td>Gradient boosting</td><td class="num">0.7896</td><td class="num">1.6569</td><td class="num">1.3545</td></tr>
+    <tr><td>Support vector machine</td><td class="num">0.7281</td><td class="num">1.6955</td><td class="num">1.4053</td></tr>
+    <tr><td>Multilayer perceptron</td><td class="num">0.5912</td><td class="num">2.0792</td><td class="num">1.6939</td></tr>
+    <tr><td>K-nearest neighbours</td><td class="num">0.5705</td><td class="num">2.1305</td><td class="num">1.6627</td></tr></tbody></table></div></div></details>
+  <details><summary>Observed against predicted</summary><div><figure><a href="../images/projects/thesis/scatter-rf.jpg"><img src="../assets/img/thesis-scatter-rf.webp" width="600" height="600" alt="Observed against predicted soil carbon for Random Forest, close to the one-to-one line" loading="lazy"></a><figcaption>Held-out test samples, Random Forest. The model tends to underestimate the highest values.</figcaption></figure></div></details>
+  <details><summary>Stability test</summary><div><p>Random Forest moved least when an input dropped by 10%. The neural network failed badly when temperature changed, so I would not use it here.</p><div class="scroll"><table><caption>Change in RMSE when a predictor drops by 10%.</caption>
+    <thead><tr><th>Predictor</th><th class="num">Random Forest</th><th class="num">Gradient boosting</th><th class="num">SVM</th><th class="num">MLP</th><th class="num">KNN</th></tr></thead><tbody>
+    <tr><td>NDVI</td><td class="num">+0.208</td><td class="num">+0.268</td><td class="num">+0.031</td><td class="num">+0.194</td><td class="num">+0.070</td></tr>
+    <tr><td>Slope</td><td class="num">+0.067</td><td class="num">+0.144</td><td class="num">+0.112</td><td class="num">+0.163</td><td class="num">+0.163</td></tr>
+    <tr><td>VV backscatter</td><td class="num">+0.001</td><td class="num">−0.086</td><td class="num">−0.084</td><td class="num">−0.133</td><td class="num">−0.143</td></tr>
+    <tr><td>Elevation</td><td class="num">+0.031</td><td class="num">+0.087</td><td class="num">+0.027</td><td class="num">+0.005</td><td class="num">+0.051</td></tr>
+    <tr><td>Bare soil index</td><td class="num">+0.047</td><td class="num">+0.069</td><td class="num">+0.068</td><td class="num">+0.028</td><td class="num">+0.065</td></tr>
+    <tr><td>Ruggedness</td><td class="num">+0.032</td><td class="num">+0.019</td><td class="num">+0.036</td><td class="num">+0.048</td><td class="num">+0.039</td></tr>
+    <tr><td>Precipitation</td><td class="num">+0.036</td><td class="num">−0.158</td><td class="num">+0.378</td><td class="num">+0.849</td><td class="num">−0.351</td></tr>
+    <tr><td>Temperature</td><td class="num">−0.011</td><td class="num">−0.040</td><td class="num">+1.556</td><td class="num">+41.51</td><td class="num">+0.720</td></tr>
+    <tr><td>Red edge</td><td class="num">+0.015</td><td class="num">+0.068</td><td class="num">+0.013</td><td class="num">−0.182</td><td class="num">+0.089</td></tr></tbody></table></div></div></details>
   <details><summary>Spatial pattern test</summary><div><p>Moran’s I for the predicted surface is 0.145 (z = 3.65, p = 0.0003), so high values sit near other high values more often than chance would give. This describes the pattern. It does not test accuracy.</p></div></details>
-  <details><summary>Workflow and correlation matrix</summary><div class="pairs" style="margin-top:0">
+  <details><summary>Workflow and correlation matrix</summary><div class="halves">
     <figure><a href="../images/projects/thesis/methodology-flowchart.jpg"><img src="../assets/img/thesis-methodology-flowchart.webp" width="878" height="731" alt="Flowchart from data collection to the final carbon map" loading="lazy"></a><figcaption>Workflow</figcaption></figure>
     <figure><a href="../images/projects/thesis/correlation-matrix.jpg"><img src="../assets/img/thesis-correlation-matrix.webp" width="1200" height="694" alt="Correlation matrix of all candidate predictors" loading="lazy"></a><figcaption>Correlations among all candidate predictors</figcaption></figure></div></details>
 </div></section>
 </main>
-<section class="end"><div class="wrap">
-  <div><h2>Questions about this work?</h2><p style="margin-top:16px">I am happy to share the thesis or talk through the method.</p></div>
-  <div><a class="mail" href="mailto:tanzim11033@gmail.com?subject=Soil%20carbon%20thesis">tanzim11033@gmail.com</a></div>
-</div></section>
-<footer class="foot"><div class="wrap"><span>© 2026 Tanzim Al Noor</span><a href="../index.html#research">All research</a></div></footer>
+<footer class="close" id="contact"><div class="container">
+  <div class="grid"><div><h2>Ask me about the method</h2><p class="lead">I am happy to share the thesis or talk it through.</p></div>
+  <div><a class="mail" href="mailto:tanzim11033@gmail.com?subject=Soil%20carbon%20thesis">tanzim11033@gmail.com</a></div></div>
+  <p class="sign"><span>Tanzim Al Noor, Dhaka, Bangladesh, 2026</span><a href="../index.html#research">All eleven studies</a></p>
+</div></footer>
 </body>
 </html>
