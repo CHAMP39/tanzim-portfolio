@@ -30,6 +30,7 @@ gis/index.html                 the page
 gis/assets/gis.css             all styling, colours at the top
 gis/assets/hero.js             the 3D map and its questions
 gis/assets/tools.js            territories, land-cover model and site finder
+gis/assets/career.js           the map beside skills and experience
 gis/data/                      open data for the maps
 gis/img/                       project images
 gis/Tanzim_Al_Noor_GIS_CV.pdf  the CV for employers
