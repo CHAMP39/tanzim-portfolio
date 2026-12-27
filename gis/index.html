@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tanzim Al Noor, GIS and Remote Sensing Specialist</title>
+<meta name="description" content="GIS and remote sensing specialist in Dhaka with telecom, government master-plan and donor project experience. Try his maps: ask a question, balance territories, train a land-cover model, find a site.">
+<meta name="author" content="Tanzim Al Noor">
+<meta name="theme-color" content="#e9eeed">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://champ39.github.io/tanzim-portfolio/gis/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tanzim Al Noor, GIS and Remote Sensing Specialist">
+<meta property="og:description" content="Maps you can question: territories, land-cover AI and site selection, working in your browser.">
+<meta property="og:image" content="https://champ39.github.io/tanzim-portfolio/gis/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/geologica-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/gis.css">
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="mark" href="#top">Tanzim Al Noor</a><nav aria-label="Main"><a href="#tools">Tools</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#contact">Contact</a><a href="Tanzim_Al_Noor_GIS_CV.pdf" id="cvlink">CV</a></nav></div></header>
+<main id="main">
+
+<!-- OPENING: a 3D map of Bangladesh that answers questions -->
+<section class="hero" aria-label="Interactive map of Bangladesh">
+  <div class="wrap"><div class="say">
+    <h1>Maps that answer back</h1>
+    <p class="lead">I’m Tanzim Al Noor, a GIS and remote sensing specialist in Dhaka. I have worked for a national telecom operator, on government master plans and on donor-funded projects.</p>
+    <label class="asklab" for="q">Ask this map a question</label>
+    <form class="ask" id="ask"><input id="q" type="text" autocomplete="off" placeholder="People within 40 km of Sylhet"><button type="submit">Ask</button></form>
+    <div class="tries"><button type="button">Who lives below 3 metres?</button><button type="button">People within 50 km of Khulna</button><button type="button">Most crowded places</button><button type="button">Mangrove forest</button></div>
+    <p class="answer" id="answer" role="status"></p>
+    <button type="button" id="clear" hidden>Show the whole country</button>
+    <noscript><p>The maps need JavaScript. Everything else on this page works without it.</p></noscript>
+  </div></div>
+  <div class="stage"><canvas id="nation" tabindex="0" role="img" aria-label="3D map of Bangladesh. Each column is a square two kilometres wide and its height shows the number of people. Dhaka stands far above everywhere else. Arrow keys turn and zoom the map."></canvas><div id="tags" aria-hidden="true"></div></div>
+  <div class="dash"><div class="row"><div class="seg" role="radiogroup" aria-label="Map layer"><label><input type="radio" name="layer" value="people" checked>People</label><label><input type="radio" name="layer" value="height">Height</label><label><input type="radio" name="layer" value="cover">Land cover</label></div><div class="zoom"><button type="button" id="in" aria-label="Zoom in">+</button><button type="button" id="out" aria-label="Zoom out">&minus;</button></div></div><div id="legend"></div></div>
+  <div id="tip" hidden></div>
+</section>
+
+<section class="rooms" aria-label="Who I have worked for"><div class="wrap"><ul>
+  <li><h2>Telecom</h2><p>Grameenphone. I keep the sales and distribution boundaries and the central map database.</p></li>
+  <li><h2>Government</h2><p>Three upazila master plans for LGED, through Sheltech Consultants.</p></li>
+  <li><h2>Donor projects</h2><p>A GIZ electric-vehicle roadmap and a World Bank project in The Gambia, at ZTENCO.</p></li>
+  <li><h2>Science</h2><p>Coastal soil surveys with KUET and MIT, published in <i>Scientific Data</i>.</p></li>
+</ul></div></section>
+
+<!-- TOOL 1 -->
+<section class="sec" id="tools"><div class="wrap tool" id="territories">
+  <div>
+    <h2>Fair sales territories, drawn in seconds</h2>
+    <p>Telecom teams need territories with similar numbers of customers and no overlaps. Drag a hub to move it, or let the algorithm even them out.</p>
+    <div class="ctl">
+      <label class="slide" for="hubs"><span>Number of territories</span><output id="hubsn" for="hubs">10</output><input type="range" id="hubs" min="4" max="24" value="10"></label>
+      <div class="row"><button type="button" class="btn btn--main" id="balance">Balance the territories</button><button type="button" class="btn" id="restart">Start again</button></div>
+      <p class="sayline" id="terrsay" role="status"></p>
+      <table class="data"><thead><tr><th>No.</th><th>Hub near</th><th>People</th><th>Million</th></tr></thead><tbody id="terrlist"></tbody></table>
+      <div class="row"><button type="button" class="btn" id="geojson">Download as GeoJSON</button></div>
+      <p class="note">Distances are straight lines. A real plan would add roads, rivers and existing dealers.</p>
+    </div>
+  </div>
+  <div class="map"><canvas id="terr" role="img" aria-label="Map of Bangladesh divided into sales territories around numbered hubs"></canvas></div>
+</div></section>
+
+<!-- TOOL 2 -->
+<section class="sec"><div class="wrap tool tool--wide" id="classifier">
+  <div class="map"><canvas id="sat" tabindex="0" role="application" aria-label="Satellite image of Mongla. Select a place to add a training sample. With the keyboard, use the arrow keys to move and Enter to add."></canvas>
+    <div class="under"><label class="slide" for="wipe"><span class="ends"><span>All result</span><span>All image</span></span><input type="range" id="wipe" min="0" max="100" value="50" aria-label="Slide between the satellite image and the result"></label>
+    <div class="seg" role="radiogroup" aria-label="Image shown"><label><input type="radio" name="base" value="infra" checked>Infrared</label><label><input type="radio" name="base" value="natural">Natural</label><label><input type="radio" name="base" value="esa">ESA map</label></div></div></div>
+  <div>
+    <h2>Train a land-cover model yourself</h2>
+    <p>This is Mongla port and the edge of the Sundarbans, seen by Sentinel-2 on 9 February 2025. Choose a kind of land, select places on the image, then train.</p>
+    <div class="ctl">
+      <fieldset class="pick"><legend>Add samples of</legend><div class="opts">
+        <label><input type="radio" name="cls" value="0" checked><i class="key" style="background:var(--c-river)"></i>River and ponds<span id="cn0">0</span></label><label><input type="radio" name="cls" value="1"><i class="key" style="background:var(--c-mangrove)"></i>Mangrove<span id="cn1">0</span></label><label><input type="radio" name="cls" value="2"><i class="key" style="background:var(--c-homes)"></i>Homes and trees<span id="cn2">0</span></label><label><input type="radio" name="cls" value="3"><i class="key" style="background:var(--c-fields)"></i>Fields and bare land<span id="cn3">0</span></label></div></fieldset>
+      <div class="row"><button type="button" class="btn btn--main" id="train">Train the model</button><button type="button" class="btn" id="wipeall">Clear samples</button><button type="button" class="btn" id="seed">Reset</button></div>
+      <p class="sayline" id="fit" role="status">Training on 160 samples.</p>
+      <table class="data"><thead><tr><th>Land</th><th>km²</th><th>Matches ESA</th></tr></thead><tbody id="areas"></tbody></table>
+      <table class="data"><thead><tr><th>What the model relied on</th><th></th><th>Share</th></tr></thead><tbody id="imp"></tbody></table>
+      <p class="note">A random forest of 25 trees, running on your device. ESA’s map is from 2021 and the image is from 2025, so some of the difference is real change.</p>
+    </div>
+  </div>
+</div></section>
+
+<!-- TOOL 3 -->
+<section class="sec"><div class="wrap tool" id="sites">
+  <div>
+    <h2>Where should the next site go?</h2>
+    <p>Dhaka, scored every 100 metres. Say what matters and the map finds eight sites at least 1.5 km apart. Select any point to see why it scores as it does.</p>
+    <div class="ctl">
+      <div class="seg" role="radiogroup" aria-label="Kind of site" style="justify-self:start"><label><input type="radio" name="pre" value="charge" checked>EV charger</label><label><input type="radio" name="pre" value="shop">Shop</label><label><input type="radio" name="pre" value="fuel">Fuel station</label></div>
+      <div class="two" style="gap:8px 32px">
+      <label class="slide" for="w0">Many people nearby<input type="range" id="w0" min="0" max="5"></label><label class="slide" for="w1">Close to a main road<input type="range" id="w1" min="0" max="5"></label><label class="slide" for="w2">Shops and services<input type="range" id="w2" min="0" max="5"></label><label class="slide" for="w3">Far from fuel stations<input type="range" id="w3" min="0" max="5"></label></div>
+      <div class="two"><ol id="sitelist" aria-label="Best sites and their scores"></ol><div id="why" role="status"></div></div>
+      <p class="note">Teal squares are the 88 fuel stations in the open data, which is not complete. A shortlist like this still needs land prices, power supply and a site visit.</p>
+    </div>
+  </div>
+  <div class="map"><canvas id="city" role="img" aria-label="Map of Dhaka coloured by site score, with the eight best sites numbered"></canvas></div>
+</div></section>
+
+<!-- PROJECTS -->
+<section class="sec" id="projects"><div class="wrap">
+  <h2>The same skills, on real projects</h2>
+  <div class="lead-proj">
+    <div class="t"><h3 style="font-size:1.75rem;letter-spacing:-.022em">Where should Lalmai grow?</h3><p style="margin-top:16px">I was focal point and geodatabase administrator for the Lalmai Upazila master plan, which covers about 120 km².</p><p>The model weighed fifteen factors, from growth centres to elevation. Then we kept rivers, canals and farmland that grows several crops a year out of bounds. With every rule on, 56.3% of the upazila is not suitable for urban growth.</p></div>
+    <figure class="mapfig"><img src="img/lalmai-s0.webp" width="820" height="991" alt="Suitability map of Lalmai before conservation rules, mostly green and yellow" loading="lazy"><figcaption>Before the conservation rules.</figcaption></figure>
+    <figure class="mapfig"><img src="img/lalmai-s3.webp" width="820" height="964" alt="Suitability map of Lalmai with all rules applied, mostly red with green around existing centres" loading="lazy"><figcaption>After them. Growth gathers around existing centres.</figcaption></figure>
+  </div>
+  <div class="proj">
+    <details><summary><h3>Boundaries for a national telecom</h3><span>Grameenphone, sales and distribution</span><span>2026</span></summary><div class="body"><ul><li>I maintain four nested levels of boundary: circle, region, cluster and territory.</li><li>Each change is versioned and dated, and checked for overlaps.</li><li>I supply maps, dashboards and geo-fencing data to business and IT teams.</li></ul><p class="note">No company maps or figures appear on this site.</p></div></details>
+    <details><summary><h3>Charging sites for electric vehicles</h3><span>ZTENCO, for GIZ</span><span>2025 to 2026</span></summary><div class="body"><ul><li>I found charging locations along major road corridors for the national e-mobility roadmap.</li><li>The analysis combined traffic, grid access, land and demand.</li><li>I built the database of filling stations, chargers, roads and transformers behind it.</li></ul></div></details>
+    <details><summary><h3>Finding overloaded transformers</h3><span>ZTENCO, World Bank project in The Gambia</span><span>2025 to 2026</span></summary><div class="body"><ul><li>I mapped overloaded distribution transformers to help set priorities for repairing the grid.</li><li>I also made flood and earthquake hazard maps for infrastructure planning.</li></ul></div></details>
+    <details><summary><h3>A salt survey of coastal farmland</h3><span>KUET and MIT, open data</span><span>2024 to 2025</span></summary><div class="body"><div><ul><li>Five teams took 162 soil samples in nine days. I collected samples and worked on the paper.</li><li>I measured salinity in the lab and mapped it by kriging in ArcGIS Pro.</li><li>The paper is in <i>Scientific Data</i>, a Nature Portfolio journal.</li></ul><p style="margin-top:16px"><a href="https://doi.org/10.1038/s41597-025-05447-1">Read the paper</a></p></div><img src="img/topsoil-map.webp" width="1100" height="1583" alt="Map of 162 soil samples coloured and sized by salinity, saltiest in the south" loading="lazy"></div></details>
+    <details><summary><h3>Soil carbon from satellites</h3><span>Bachelor’s thesis, KUET</span><span>2025</span></summary><div class="body"><ul><li>I mapped soil organic carbon across Khulna District at 10 m from Sentinel-1, Sentinel-2, terrain and climate data.</li><li>I compared five machine-learning models trained on 201 soil samples.</li><li>Random Forest was best, with an R² of 0.81 on held-out test samples.</li></ul></div></details>
+    <details><summary><h3>Early warning of sudden floods after drought</h3><span>IEEE InGARSS conference paper</span><span>2026</span></summary><div class="body"><ul><li>Our team of four forecast swings between drought and flood one to three months ahead at 13 stations.</li><li>Every forecast states its own uncertainty.</li><li>The paper was presented in December 2026.</li></ul></div></details>
+  </div>
+  <div class="shots"><figure><img src="img/lalmai-drone.webp" width="935" height="525" alt="Survey team outside an office with a drone and a satellite positioning base station" loading="lazy"><figcaption>Drone survey for the Lalmai master plan.</figcaption></figure><figure><img src="img/lab-conductivity.webp" width="1200" height="900" alt="Tanzim measuring the conductivity of a soil sample in the lab" loading="lazy"><figcaption>Measuring soil salinity at KUET.</figcaption></figure></div>
+</div></section>
+
+<!-- SKILLS -->
+<section class="sec" id="skills"><div class="wrap">
+  <h2>What you can hand me</h2>
+  <table class="skills"><thead><tr><th>The job</th><th>What I use</th><th>Where I have done it</th></tr></thead><tbody>
+    <tr><th scope="row">Build and run a spatial database</th><td>ArcGIS Pro, QGIS, Esri geodatabase, GeoJSON, versioning and quality control</td><td>Grameenphone, Sheltech</td></tr>
+    <tr><th scope="row">Choose sites and draw territories</th><td>Suitability and AHP analysis, proximity, overlay, clustering, geo-fencing</td><td>Grameenphone, ZTENCO, Sheltech</td></tr>
+    <tr><th scope="row">Turn satellite images into maps</th><td>Google Earth Engine, ENVI, Sentinel-1 and 2, Landsat, atmospheric correction, Agisoft Metashape</td><td>KUET, Sheltech</td></tr>
+    <tr><th scope="row">Predict with GeoAI</th><td>Random Forest, gradient boosting, neural networks and SHAP, in Python and R</td><td>KUET, published research</td></tr>
+    <tr><th scope="row">Automate and publish</th><td>Python (GeoPandas, Rasterio, GDAL), JavaScript (Leaflet), Power BI, ArcGIS Dashboards</td><td>Grameenphone, KUET</td></tr>
+    <tr><th scope="row">Collect data in the field</th><td>KoboToolbox, soil and water sampling, household surveys, community workshops</td><td>Sheltech, KUET</td></tr>
+  </tbody></table>
+</div></section>
+
+<!-- EXPERIENCE -->
+<section class="sec" id="experience"><div class="wrap cvs">
+  <div class="side"><h2>Experience</h2>
+    <dl><dt>Degree</dt><dd>Bachelor of Urban and Regional Planning, KUET, 2025. CGPA 3.64 out of 4.00</dd><dt>Membership</dt><dd>Associate Member, Bangladesh Institute of Planners</dd><dt>Award</dt><dd>First runner-up, GIS Competition, Plannation 3.0</dd><dt>Languages</dt><dd>Bengali and English. IELTS 7.5</dd><dt>Based in</dt><dd>Dhaka, UTC+6</dd></dl>
+  </div>
+  <ol class="jobs">
+    <li><span class="when">Nov 2026 to now</span><div><h3>GIS Specialist</h3><p class="org">Grameenphone Ltd., Dhaka</p><p>Business boundaries, the central map database, spatial analysis and geo-fencing data.</p></div></li>
+    <li><span class="when">Apr to Nov 2026</span><div><h3>Assistant Urban Planner</h3><p class="org">Sheltech Consultants (Pvt.) Ltd., Dhaka</p><p>Geodatabase, land suitability, zoning and 1:8,000 and 1:16,000 maps for three upazila master plans. I also ran data-sharing workshops with officials and residents.</p></div></li>
+    <li><span class="when">Oct 2025 to Mar 2026</span><div><h3>Junior GIS Analyst</h3><p class="org">ZTENCO Limited, Dhaka</p><p>Site selection, energy infrastructure mapping, hazard maps and technical proposals for donor-funded projects.</p></div></li>
+    <li><span class="when">Feb 2024 to Sep 2025</span><div><h3>Undergraduate Research Assistant</h3><p class="org">Water, Environment and Climate Group, KUET</p><p>Coastal fieldwork, lab analysis and flood-risk layers in Google Earth Engine for work with MIT.</p></div></li>
+    <li><span class="when">Oct 2024</span><div><h3>Intern</h3><p class="org">Rajshahi City Corporation</p><p>Proposal, budget and risk planning for a solid-waste master plan.</p></div></li>
+  </ol>
+</div></section>
+</main>
+
+<footer class="end" id="contact"><div class="wrap">
+  <div class="g"><div><h2>Have a map problem?</h2><a class="mail" href="mailto:tanzim11033@gmail.com?subject=GIS%20work">tanzim11033@gmail.com</a></div>
+  <div class="links"><a href="Tanzim_Al_Noor_GIS_CV.pdf">Download my CV</a><a href="https://www.linkedin.com/in/tanzim-al-noor-0a78561b3">LinkedIn</a><a href="https://www.youtube.com/@TanzimAlNoor">GIS tutorials on YouTube</a></div></div>
+  <p class="note">The tools on this page use public data only and hold nothing from my employers or clients. Population: Meta and CIESIN, High Resolution Settlement Layer. Boundaries, roads, water and places: Overture Maps Foundation and OpenStreetMap contributors. Land cover: ESA WorldCover 2021. Height: Copernicus DEM, a surface model that includes trees and roofs, produced using Copernicus WorldDEM-90 © DLR e.V. 2010-2014 and © Airbus Defence and Space GmbH 2014-2018, provided under COPERNICUS by the European Union and ESA; all rights reserved. Images: contains modified Copernicus Sentinel data 2025.</p>
+</div></footer>
+<script src="data/nation.js"></script><script src="assets/hero.js"></script><script src="assets/tools.js"></script>
+</body>
+</html>

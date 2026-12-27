@@ -1,8 +1,15 @@
 # Tanzim Al Noor, portfolio
 
-The source of https://champ39.github.io/tanzim-portfolio/. It is plain HTML and CSS. There is no build step and no JavaScript.
+This repository holds two separate sites. Neither has a build step.
 
-## Files
+| Site | For | Address | Contact email |
+|---|---|---|---|
+| Main folder | Professors and research groups | https://champ39.github.io/tanzim-portfolio/ | alnoortanzim@gmail.com |
+| `gis/` | Recruiters, companies and government | https://champ39.github.io/tanzim-portfolio/gis/ | tanzim11033@gmail.com |
+
+Each site has its own CV. The professor site is plain HTML and CSS. The recruiter site also uses JavaScript for its maps, with no libraries.
+
+## Professor site files
 
 ```
 index.html               the home page
@@ -16,7 +23,21 @@ images/                  full-size originals, opened when you select a figure
 Tanzim_Al_Noor_CV.pdf    the CV linked in the menu
 ```
 
-## Common edits
+## Recruiter site files
+
+```
+gis/index.html                 the page
+gis/assets/gis.css             all styling, colours at the top
+gis/assets/hero.js             the 3D map and its questions
+gis/assets/tools.js            territories, land-cover model and site finder
+gis/data/                      open data for the maps
+gis/img/                       project images
+gis/Tanzim_Al_Noor_GIS_CV.pdf  the CV for employers
+```
+
+The map data comes from open sources credited at the foot of the page. Keep those credits. Never add an employer's or client's data here, because this repository is public.
+
+## Common edits (professor site)
 
 - **Text:** open the page in a text editor and change the words between the tags.
 - **CV:** replace `Tanzim_Al_Noor_CV.pdf` and keep the file name.
